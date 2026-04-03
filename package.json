@@ -1,0 +1,16 @@
+{
+  "name": "psl-live-dashboard",
+  "version": "1.0.0",
+  "description": "Dynamic PSL results and stats dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check services/pslService.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-cron": "^3.0.3"
+  }
+}

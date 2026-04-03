@@ -1,0 +1,43 @@
+{
+  "updatedAt": "2026-04-03T00:00:00.000Z",
+  "pointsTable": [
+    { "team": "Multan Sultans", "played": 10, "won": 7, "lost": 2, "nr": 1, "points": 15, "nrr": 1.12 },
+    { "team": "Peshawar Zalmi", "played": 10, "won": 6, "lost": 3, "nr": 1, "points": 13, "nrr": 0.52 },
+    { "team": "Islamabad United", "played": 10, "won": 6, "lost": 4, "nr": 0, "points": 12, "nrr": 0.38 },
+    { "team": "Quetta Gladiators", "played": 10, "won": 5, "lost": 5, "nr": 0, "points": 10, "nrr": -0.08 },
+    { "team": "Lahore Qalandars", "played": 10, "won": 3, "lost": 7, "nr": 0, "points": 6, "nrr": -0.55 },
+    { "team": "Karachi Kings", "played": 10, "won": 2, "lost": 7, "nr": 1, "points": 5, "nrr": -1.01 }
+  ],
+  "recentMatches": [
+    {
+      "date": "2026-04-02",
+      "homeTeam": "Islamabad United",
+      "awayTeam": "Karachi Kings",
+      "winner": "Islamabad United",
+      "margin": "won by 26 runs",
+      "playerOfMatch": "Shadab Khan",
+      "homeRuns": 188,
+      "awayRuns": 162
+    },
+    {
+      "date": "2026-04-01",
+      "homeTeam": "Multan Sultans",
+      "awayTeam": "Quetta Gladiators",
+      "winner": "Multan Sultans",
+      "margin": "won by 5 wickets",
+      "playerOfMatch": "Mohammad Rizwan",
+      "homeRuns": 175,
+      "awayRuns": 173
+    },
+    {
+      "date": "2026-03-31",
+      "homeTeam": "Lahore Qalandars",
+      "awayTeam": "Peshawar Zalmi",
+      "winner": "Peshawar Zalmi",
+      "margin": "won by 7 wickets",
+      "playerOfMatch": "Babar Azam",
+      "homeRuns": 149,
+      "awayRuns": 152
+    }
+  ]
+}

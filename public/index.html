@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PSL Dynamic Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f8fc;
+        --card: #ffffff;
+        --text: #0b1526;
+        --accent: #1373e6;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 8px 30px rgba(10, 37, 64, 0.08);
+        margin-bottom: 20px;
+      }
+
+      h1, h2 {
+        margin-top: 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th, td {
+        padding: 10px;
+        border-bottom: 1px solid #e9eef6;
+        text-align: left;
+      }
+
+      .meta {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .pill {
+        background: #eaf2ff;
+        color: #0f4fa5;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 14px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        padding: 9px 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      ul { padding-left: 20px; }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Pakistan Super League Dashboard</h1>
+      <div class="meta">
+        <span class="pill" id="updatedAt">Updated: --</span>
+        <button id="refreshNow">Refresh now</button>
+      </div>
+
+      <section class="card">
+        <h2>Points table</h2>
+        <canvas id="pointsChart" height="90"></canvas>
+      </section>
+
+      <section class="card">
+        <h2>Team standings</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Team</th>
+              <th>P</th>
+              <th>W</th>
+              <th>L</th>
+              <th>NR</th>
+              <th>Pts</th>
+              <th>NRR</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Recent matches</h2>
+        <ul id="recentMatches"></ul>
+      </section>
+    </main>
+
+    <script>
+      let chart;
+
+      function renderChart(pointsTable) {
+        const labels = pointsTable.map((row) => row.team);
+        const points = pointsTable.map((row) => row.points);
+
+        if (chart) {
+          chart.destroy();
+        }
+
+        chart = new Chart(document.getElementById('pointsChart'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Points',
+              data: points,
+              backgroundColor: '#1373e6'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      function renderTable(pointsTable) {
+        const tableBody = document.getElementById('tableBody');
+        tableBody.innerHTML = pointsTable.map((row) => `
+          <tr>
+            <td>${row.team}</td>
+            <td>${row.played}</td>
+            <td>${row.won}</td>
+            <td>${row.lost}</td>
+            <td>${row.nr}</td>
+            <td><strong>${row.points}</strong></td>
+            <td>${row.nrr}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderMatches(matches) {
+        const container = document.getElementById('recentMatches');
+        container.innerHTML = matches.map((match) => `
+          <li>
+            ${match.date}: <strong>${match.winner}</strong> ${match.margin} (${match.homeTeam} ${match.homeRuns}/${match.awayTeam} ${match.awayRuns}) — PoM: ${match.playerOfMatch}
+          </li>
+        `).join('');
+      }
+
+      async function loadDashboard() {
+        const response = await fetch('/api/psl');
+        const data = await response.json();
+        document.getElementById('updatedAt').textContent = `Updated: ${new Date(data.updatedAt).toLocaleString()}`;
+        renderChart(data.pointsTable || []);
+        renderTable(data.pointsTable || []);
+        renderMatches(data.recentMatches || []);
+      }
+
+      document.getElementById('refreshNow').addEventListener('click', async () => {
+        await fetch('/api/refresh', { method: 'POST' });
+        await loadDashboard();
+      });
+
+      loadDashboard();
+      setInterval(loadDashboard, 5 * 60 * 1000);
+    </script>
+  </body>
+</html>
